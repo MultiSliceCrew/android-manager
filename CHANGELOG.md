@@ -1,6 +1,12 @@
 Changelog
 =========
 
+1.19.0 (??/??/2026)
+-------------------
+
+- Added `os.AppRestrictions` with the app standby bucket, background restriction, data saver status, metered network, low RAM device, memory class and heap limit, `warnings()`, an `onChange` event with `startWatching()` and shortcuts to the data saver, battery and app settings
+- Added `view.Displays` listing every display with size, density, refresh rates, HDR types, max luminance, wide color gamut and HDR/SDR ratio, with `onAdded`, `onRemoved` and `onChanged` events, `external`, `supportsHdr()` and `maxRefreshRate()`
+
 1.18.0 (??/??/2026)
 -------------------
 
