@@ -2,7 +2,7 @@
 	"name": "android-manager",
 	"url": "https://github.com/MultiSliceCrew/android-manager",
 	"license": "MIT",
-	"releasenote": "LocalNetwork with multicast and Wi-Fi locks, and incremental folder sync",
+	"releasenote": "GitHub release updater and startup info",
 	"tags": [
 		"android",
 		"files",
@@ -11,7 +11,7 @@
 		"manager"
 	],
 	"description": "A Haxe/Lime extension for android devices",
-	"version": "1.20.0",
+	"version": "1.21.0",
 	"contributors": [
 		"LumiCoder",
 		"StarNovaBR"

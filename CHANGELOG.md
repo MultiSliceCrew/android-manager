@@ -1,6 +1,13 @@
 Changelog
 =========
 
+1.21.0 (??/??/2026)
+-------------------
+
+- Added `app.Updater` to update apps shared outside the Play Store from GitHub releases: finds the newest release (optionally pre-releases), picks the APK for the device's CPU, downloads it with progress, checks its size and opens the installer
+- Added `Updater.compareVersions` for versions like `v1.2.10` and `1.0.0-beta`
+- Added `os.StartupInfo` with `reportFullyDrawn` for Play Console startup times, process uptime, custom startup marks and the history of past starts (cold, warm or hot and their timestamps) on Android 15 and newer
+
 1.20.0 (??/??/2026)
 -------------------
 
