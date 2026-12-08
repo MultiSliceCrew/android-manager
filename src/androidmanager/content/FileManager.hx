@@ -135,6 +135,21 @@ class FileManager {
 		#end
 	}
 
+	/**
+		Mirrors a picked folder into `path`, copying only files that are new or changed since the last sync.
+		With `deleteMissing`, files that were removed from the picked folder are removed from `path` too.
+	**/
+	public static function syncDirectory(treeUri:String, path:String, deleteMissing:Bool = true, ?onComplete:SyncResult->Void,
+			?onProgress:(done:Int, total:Int, file:String) -> Void):Void {
+		#if android
+		JNICache.call(CLASS, "syncTreeToPathAsync", "(Ljava/lang/String;Ljava/lang/String;ZLorg/haxe/lime/HaxeObject;)V",
+			[treeUri, path, deleteMissing, new SyncHandler(onComplete, onProgress)]);
+		#else
+		if (onComplete != null)
+			onComplete({copied: 0, unchanged: 0, deleted: 0, failed: 0, error: "Unsupported platform"});
+		#end
+	}
+
 	public static function extractZip(uri:String, path:String, ?onComplete:(count:Int, error:String) -> Void,
 			?onProgress:(read:Float, total:Float, file:String) -> Void, overwrite:Bool = true, ?stripPrefix:String):Void {
 		#if android
@@ -219,6 +234,52 @@ class FileManager {
 
 #if android
 @:noCompletion
+typedef SyncResult = {
+	var copied:Int;
+	var unchanged:Int;
+	var deleted:Int;
+	var failed:Int;
+	var error:String;
+}
+
+private class SyncHandler #if (lime >= "8.0.0") implements lime.system.JNI.JNISafety #end {
+	private var complete:SyncResult->Void;
+	private var progress:(Int, Int, String) -> Void;
+
+	public function new(complete:SyncResult->Void, progress:(Int, Int, String) -> Void) {
+		this.complete = complete;
+		this.progress = progress;
+	}
+
+	@:keep
+	#if (lime >= "8.0.0") @:runOnMainThread #end
+	public function onProgress(done:Int, total:Int, file:String):Void {
+		if (progress != null)
+			progress(done, total, file);
+	}
+
+	@:keep
+	#if (lime >= "8.0.0") @:runOnMainThread #end
+	public function onComplete(raw:String):Void {
+		if (complete == null)
+			return;
+		var result:SyncResult = {copied: 0, unchanged: 0, deleted: 0, failed: 0, error: ""};
+		try {
+			var data:Dynamic = Json.parse(raw);
+			result = {
+				copied: Std.int(data.copied),
+				unchanged: Std.int(data.unchanged),
+				deleted: Std.int(data.deleted),
+				failed: Std.int(data.failed),
+				error: data.error != null ? Std.string(data.error) : ""
+			};
+		} catch (e:Dynamic) {
+			result.error = Std.string(e);
+		}
+		complete(result);
+	}
+}
+
 private class CopyHandler #if (lime >= "8.0.0") implements lime.system.JNI.JNISafety #end {
 	private var complete:(Int, String) -> Void;
 	private var progress:(Int, String) -> Void;

@@ -1,6 +1,14 @@
 Changelog
 =========
 
+1.20.0 (??/??/2026)
+-------------------
+
+- Added `net.LocalNetwork` with the device's local IPv4 address, every interface address, the broadcast address, Wi-Fi details (signal bars, RSSI, band, link speeds, Wi-Fi standard, gateway, DNS, prefix length) and `describe()`
+- Added `LocalNetwork.acquireMulticastLock()` so LAN discovery packets reach the app, and `acquireWifiLock(lowLatency)` for low latency Wi-Fi during online play on Android 10 and newer
+- Added `FileManager.syncDirectory` to mirror a picked folder into app storage, copying only new or changed files and removing deleted ones, with progress and a summary
+- The `ACCESS_WIFI_STATE` and `CHANGE_WIFI_MULTICAST_STATE` permissions are now added
+
 1.19.0 (??/??/2026)
 -------------------
 

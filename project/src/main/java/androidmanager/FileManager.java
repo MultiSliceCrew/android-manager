@@ -352,6 +352,164 @@ public class FileManager {
         }, "AndroidManager-CopyTree").start();
     }
 
+    private static final String SYNC_MANIFEST = ".am-sync.json";
+
+    private static void collectTree(Uri treeUri, Uri documentUri, String prefix, JSONObject out) throws Exception {
+        JSONArray children = listChildren(treeUri, documentUri);
+        for (int i = 0; i < children.length(); i++) {
+            JSONObject child = children.getJSONObject(i);
+            String name = child.getString("name");
+            if (name.equals(SYNC_MANIFEST) || name.contains("/") || name.equals("..") || name.equals("."))
+                continue;
+            String relative = prefix.isEmpty() ? name : prefix + "/" + name;
+            if (child.getBoolean("isDirectory"))
+                collectTree(treeUri, Uri.parse(child.getString("uri")), relative, out);
+            else
+                out.put(relative, child);
+        }
+    }
+
+    private static void collectLocal(File folder, String prefix, java.util.List<String> out) {
+        File[] files = folder.listFiles();
+        if (files == null)
+            return;
+        for (File file : files) {
+            String relative = prefix.isEmpty() ? file.getName() : prefix + "/" + file.getName();
+            if (file.isDirectory())
+                collectLocal(file, relative, out);
+            else if (!relative.equals(SYNC_MANIFEST))
+                out.add(relative);
+        }
+    }
+
+    private static void removeEmptyFolders(File folder, boolean keepRoot) {
+        File[] files = folder.listFiles();
+        if (files != null)
+            for (File file : files)
+                if (file.isDirectory())
+                    removeEmptyFolders(file, false);
+        String[] left = folder.list();
+        if (!keepRoot && left != null && left.length == 0)
+            folder.delete();
+    }
+
+    public static void syncTreeToPathAsync(final String treeUri, final String path, final boolean deleteMissing, final HaxeObject listener) {
+        new Thread(() -> {
+            JSONObject summary = new JSONObject();
+            int copied = 0;
+            int unchanged = 0;
+            int deleted = 0;
+            int failed = 0;
+            String error = "";
+            try {
+                if (Build.VERSION.SDK_INT < 21)
+                    throw new Exception("Needs Android 5 or newer");
+                Uri tree = Uri.parse(treeUri);
+                File root = new File(path);
+                if (!root.exists())
+                    root.mkdirs();
+
+                JSONObject remote = new JSONObject();
+                collectTree(tree, documentUriFromTree(tree), "", remote);
+
+                File manifestFile = new File(root, SYNC_MANIFEST);
+                JSONObject previous = new JSONObject();
+                if (manifestFile.exists()) {
+                    try (InputStream in = new FileInputStream(manifestFile)) {
+                        java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+                        copyStream(in, bytes);
+                        previous = new JSONObject(bytes.toString("UTF-8"));
+                    } catch (Exception ignored) {
+                        previous = new JSONObject();
+                    }
+                }
+
+                JSONObject next = new JSONObject();
+                java.util.Iterator<String> keys = remote.keys();
+                int total = remote.length();
+                int done = 0;
+                while (keys.hasNext()) {
+                    String relative = keys.next();
+                    JSONObject entry = remote.getJSONObject(relative);
+                    double size = entry.optDouble("size", -1);
+                    double modified = entry.optDouble("lastModified", -1);
+                    File target = new File(root, relative);
+                    JSONObject known = previous.optJSONObject(relative);
+                    boolean same = known != null && target.exists() && known.optDouble("size", -2) == size && known.optDouble("lastModified", -2) == modified && (size < 0 || target.length() == (long) size);
+                    if (same) {
+                        unchanged++;
+                        next.put(relative, known);
+                    } else {
+                        try {
+                            File parent = target.getParentFile();
+                            if (parent != null && !parent.exists())
+                                parent.mkdirs();
+                            File temp = new File(target.getAbsolutePath() + ".am-part");
+                            try (InputStream in = resolver().openInputStream(Uri.parse(entry.getString("uri"))); OutputStream out = new FileOutputStream(temp)) {
+                                if (in == null)
+                                    throw new Exception("Could not open " + relative);
+                                copyStream(in, out);
+                            }
+                            if (target.exists())
+                                target.delete();
+                            if (!temp.renameTo(target))
+                                throw new Exception("Could not move " + relative);
+                            JSONObject stamp = new JSONObject();
+                            stamp.put("size", size);
+                            stamp.put("lastModified", modified);
+                            next.put(relative, stamp);
+                            copied++;
+                        } catch (Exception e) {
+                            failed++;
+                            Log.w(Utils.LOG_TAG, "sync " + relative + ": " + e);
+                        }
+                    }
+                    done++;
+                    if (listener != null) {
+                        try {
+                            listener.call("onProgress", new Object[]{ done, total, relative });
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+
+                if (deleteMissing) {
+                    java.util.List<String> local = new java.util.ArrayList<>();
+                    collectLocal(root, "", local);
+                    for (String relative : local) {
+                        if (remote.has(relative))
+                            continue;
+                        if (new File(root, relative).delete())
+                            deleted++;
+                    }
+                    removeEmptyFolders(root, true);
+                }
+
+                try (OutputStream out = new FileOutputStream(manifestFile)) {
+                    out.write(next.toString().getBytes("UTF-8"));
+                }
+            } catch (Exception e) {
+                error = e.toString();
+                Log.e(Utils.LOG_TAG, error);
+            }
+
+            try {
+                summary.put("copied", copied);
+                summary.put("unchanged", unchanged);
+                summary.put("deleted", deleted);
+                summary.put("failed", failed);
+                summary.put("error", error);
+            } catch (Exception ignored) {
+            }
+            if (listener != null) {
+                try {
+                    listener.call("onComplete", new Object[]{ summary.toString() });
+                } catch (Exception ignored) {
+                }
+            }
+        }, "AndroidManager-SyncTree").start();
+    }
+
     public static void extractZipFromUriAsync(final String uri, final String path, final boolean overwrite, final String stripPrefix, final HaxeObject listener) {
         new Thread(() -> {
             int count = -1;
