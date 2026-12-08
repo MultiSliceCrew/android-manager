@@ -1,6 +1,12 @@
 Changelog
 =========
 
+1.22.0 (??/??/2026)
+-------------------
+
+- Added `view.FrameTiming`, which watches vsync with Android's Choreographer: display and measured refresh rate, median, p95, p99 and max intervals, janky frames, vsyncs the main thread missed and the time since the latest vsync
+- Added `os.AdaptiveQuality`, which suggests a quality level from the thermal status, the thermal headroom, battery saver and the game's frame times, stepping down quickly and up slowly so it does not flicker
+
 1.21.0 (??/??/2026)
 -------------------
 
