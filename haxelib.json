@@ -11,7 +11,7 @@
 		"manager"
 	],
 	"description": "A Haxe/Lime extension for android devices",
-	"version": "1.23.0",
+	"version": "1.24.0",
 	"contributors": [
 		"LumiCoder",
 		"StarNovaBR"

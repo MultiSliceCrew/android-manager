@@ -1,6 +1,12 @@
 Changelog
 =========
 
+1.24.0 (??/??/2026)
+-------------------
+
+- Added `games.GameMode`, which reads the game mode the player chose in the system (standard, performance, battery or custom) on Android 12 and newer, and tells Android 13 and newer when the game is loading, in gameplay or in menus
+- Added `security.Keyguard` to check whether the lock screen is showing, whether the device is locked or secured, and to ask the system to dismiss the lock screen with the result as an event
+
 1.22.0 (??/??/2026)
 -------------------
 
