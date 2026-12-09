@@ -2,7 +2,7 @@
 	"name": "android-manager",
 	"url": "https://github.com/MultiSliceCrew/android-manager",
 	"license": "MIT",
-	"releasenote": "Vsync frame timing and adaptive quality",
+	"releasenote": "Logcat, memory pressure and per app languages",
 	"tags": [
 		"android",
 		"files",
@@ -11,7 +11,7 @@
 		"manager"
 	],
 	"description": "A Haxe/Lime extension for android devices",
-	"version": "1.22.0",
+	"version": "1.23.0",
 	"contributors": [
 		"LumiCoder",
 		"StarNovaBR"
