@@ -553,6 +553,20 @@ IncomingFiles.start();
 
 `start()` reads the launch intent and listens for new ones, so files that opened the game are not lost. Add intent filters for VIEW or SEND with the mime types you want in the project, the library does not declare them.
 
+## Background, cameras and app integrity
+
+```haxe
+if (!BackgroundState.ignoringBatteryOptimizations) BackgroundState.openBatteryOptimizationSettings();
+trace(BackgroundState.standbyBucketName(), BackgroundState.backgroundRestricted, BackgroundState.lowRamDevice);
+
+for (camera in Cameras.list()) trace(camera.facing, Cameras.megapixels(camera), camera.torchLevels);
+
+final report = AppIntegrity.report();
+if (report.missingSplits) showError("This APK is incomplete, install it again from the store.");
+```
+
+`BackgroundState` opens the system list of battery optimizations instead of asking directly, so it needs no extra permission. `Cameras` only reads camera details and the torch strength (Android 13+), it does not open the camera. `AppIntegrity` checks are hints, not security: a determined user can hide root or an emulator.
+
 ## Example
 
 ```haxe

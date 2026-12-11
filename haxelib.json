@@ -2,7 +2,7 @@
 	"name": "android-manager",
 	"url": "https://github.com/MultiSliceCrew/android-manager",
 	"license": "MIT",
-	"releasenote": "MIDI input, USB devices and NFC state",
+	"releasenote": "Background state, cameras and app integrity",
 	"tags": [
 		"android",
 		"files",
@@ -11,7 +11,7 @@
 		"manager"
 	],
 	"description": "A Haxe/Lime extension for android devices",
-	"version": "1.25.0",
+	"version": "1.26.0",
 	"contributors": [
 		"LumiCoder",
 		"StarNovaBR"

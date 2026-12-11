@@ -1,6 +1,13 @@
 Changelog
 =========
 
+1.26.0 (??/??/2026)
+-------------------
+
+- Added `os.BackgroundState` to know whether the app ignores battery optimizations, is background restricted, its standby bucket, whether the device has low RAM and the large memory class, and to open the battery optimization and app settings
+- Added `hardware.Cameras` with the list of cameras (facing, flash, orientation, focal length, hardware level, largest photo size and torch levels) and the torch strength on Android 13 and newer
+- Added `security.AppIntegrity` to read the installer, the installed split APKs, whether required splits are missing, and whether the app is debuggable, on an emulator or on a rooted device
+
 1.25.0 (??/??/2026)
 -------------------
 
