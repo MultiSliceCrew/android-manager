@@ -557,9 +557,10 @@ IncomingFiles.start();
 
 ```haxe
 if (!BackgroundState.ignoringBatteryOptimizations) BackgroundState.openBatteryOptimizationSettings();
-trace(BackgroundState.standbyBucketName(), BackgroundState.backgroundRestricted, BackgroundState.lowRamDevice);
+final bucket = BackgroundState.standbyBucketName();
 
-for (camera in Cameras.list()) trace(camera.facing, Cameras.megapixels(camera), camera.torchLevels);
+final backCamera = Cameras.back();
+final photoMegapixels = backCamera != null ? Cameras.megapixels(backCamera) : 0;
 
 final report = AppIntegrity.report();
 if (report.missingSplits) showError("This APK is incomplete, install it again from the store.");
