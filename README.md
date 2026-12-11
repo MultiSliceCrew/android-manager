@@ -78,6 +78,9 @@ Great, now you can use the library!
 | `androidmanager.media.AudioRecorder` | Record the microphone to AAC, Opus or AMR files with pause, level meter and a time limit |
 | `androidmanager.media.MediaPicker` | Pick photos, videos or audio with the system Photo Picker, and take photos or videos with the camera app |
 | `androidmanager.app.PlayStore` | In-app reviews and in-app updates (flexible and immediate) from Google Play, with download progress |
+| `androidmanager.media.Midi` | MIDI keyboards and controllers over USB or Bluetooth: device list and events, note on and off with velocity, held notes, control change and pitch bend |
+| `androidmanager.hardware.Usb` | USB devices (vendor, product, kind and permission) with attach and detach events |
+| `androidmanager.hardware.Nfc` | Whether the device has NFC, whether it is on, and opening the NFC settings |
 | `androidmanager.os.Build`, `androidmanager.os.Environment`, `androidmanager.content.Context`, `androidmanager.battery.Battery` | Build info, directories (with `getFilesDir`, `getObbDir`, `getCacheDir` and `getExternalFilesDir` like extension-androidtools), logcat and battery |
 
 ## Java API
@@ -168,6 +171,17 @@ PlayGames.showLeaderboard("CgkI...");
 PlayGames.saveGame("slot1", Json.stringify(save), "Week 3");
 PlayGames.loadGame("slot1", function(data, ?error) if (data != null) save = Json.parse(data));
 ```
+
+## MIDI
+
+```haxe
+Midi.onNoteOn.add((note, velocity, channel) -> pressLane(note % 4));
+Midi.onNoteOff.add((note, channel) -> releaseLane(note % 4));
+Midi.start();
+trace(Midi.noteName(60));
+```
+
+`Midi.start()` opens every MIDI device that sends notes, and new ones when they are plugged in (turn `autoOpen` off to choose with `open(id)`). It needs Android 6 and a device with MIDI support (`Midi.supported`).
 
 ## Battery
 

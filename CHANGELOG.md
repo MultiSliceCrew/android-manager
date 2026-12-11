@@ -1,6 +1,13 @@
 Changelog
 =========
 
+1.25.0 (??/??/2026)
+-------------------
+
+- Added `media.Midi` for MIDI keyboards and controllers over USB or Bluetooth on Android 6 and newer: device list, added, removed and opened events, note on and off with velocity, held notes, control change, pitch bend and note names. Devices that send notes open on their own unless `autoOpen` is off
+- Added `hardware.Usb` with the list of USB devices (vendor, product, kind and permission) and attach and detach events
+- Added `hardware.Nfc` to know whether NFC exists and is on, and to open its settings
+
 1.24.0 (??/??/2026)
 -------------------
 
