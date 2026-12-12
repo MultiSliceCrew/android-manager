@@ -1,6 +1,11 @@
 Changelog
 =========
 
+1.27.0 (??/??/2026)
+-------------------
+
+- Added `view.SystemGestures` to exclude the left and right edges from the back gesture on Android 10 and newer, centered where the fingers are, and to read the system gesture insets
+
 1.26.0 (??/??/2026)
 -------------------
 

@@ -74,6 +74,7 @@ Great, now you can use the library!
 | `androidmanager.media.MediaSession` | Lock screen, notification, Bluetooth and headset media controls with title, artist, album, artwork, position and play, pause, next, previous, seek and skip events |
 | `androidmanager.app.Task` | Name and color shown in the recent apps screen, closing the game and removing it from recents, recreating the activity |
 | `androidmanager.os.StorageUsage` | How much space the app, its data and its cache use, free space, folder sizes and clearing the cache |
+| `androidmanager.view.SystemGestures` | Keep the back gesture from firing on swipes from the left and right edges, on Android 10+ |
 | `androidmanager.view.ScreenRecording` | Know when the screen starts or stops being recorded on Android 15+ |
 | `androidmanager.media.AudioRecorder` | Record the microphone to AAC, Opus or AMR files with pause, level meter and a time limit |
 | `androidmanager.media.MediaPicker` | Pick photos, videos or audio with the system Photo Picker, and take photos or videos with the camera app |
@@ -199,6 +200,15 @@ var cycles = Battery.getCycleCount();
 ```
 
 `getDetails()` returns level with decimals, status, health, charge type, temperature, voltage, current (now and average), power in watts, charge and energy counters, design and estimated capacity, cycle count (Android 14+), time to full, time to empty (Android 12+), thermal status, power save and doze state.
+
+## System gestures
+
+```haxe
+SystemGestures.excludeEdges(true, true, 0.75);
+SystemGestures.clear();
+```
+
+On Android 10 and newer a swipe from the left or right edge goes back. `excludeEdges` turns that off for a band around `centerY` (0 is the top, 1 the bottom), so swipes on a rhythm game's arrows near the edges do not leave the song. Android allows at most 200dp of each edge, and the band follows rotations and resizes.
 
 ## Window
 
