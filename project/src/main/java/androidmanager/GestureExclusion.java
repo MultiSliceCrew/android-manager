@@ -38,6 +38,7 @@ public class GestureExclusion {
         setEdges(false, false, center);
     }
 
+    @android.annotation.TargetApi(29)
     public static String getEdgeInsets() {
         if (Build.VERSION.SDK_INT < 29)
             return "0,0,0,0";
@@ -51,6 +52,7 @@ public class GestureExclusion {
         return gesture.left + "," + gesture.top + "," + gesture.right + "," + gesture.bottom;
     }
 
+    @android.annotation.TargetApi(29)
     private static void apply() {
         if (Build.VERSION.SDK_INT < 29)
             return;
@@ -68,6 +70,7 @@ public class GestureExclusion {
         update(view);
     }
 
+    @android.annotation.TargetApi(29)
     private static void update(View view) {
         if (Build.VERSION.SDK_INT < 29 || view == null)
             return;
