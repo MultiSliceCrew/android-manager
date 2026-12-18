@@ -22,6 +22,33 @@
 			<dependency name="android-manager-playstore" path="dependencies/playstore" />
 		</section>
 
+		<section if="ANDROID_MANAGER_FOREGROUND_SERVICE">
+			<dependency name="android-manager-foreground" path="dependencies/foreground" />
+			<config:android permission="android.permission.FOREGROUND_SERVICE" />
+			<config:android permission="android.permission.WAKE_LOCK" />
+			<section unless="ANDROID_MANAGER_FOREGROUND_TYPES">
+				<config:android permission="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+				<config:android permission="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+			</section>
+		</section>
+
+		<section if="ANDROID_MANAGER_CODE_SCANNER">
+			<dependency name="android-manager-codescanner" path="dependencies/codescanner" />
+		</section>
+
+		<section if="ANDROID_MANAGER_INSTALL_REFERRER">
+			<dependency name="android-manager-referrer" path="dependencies/referrer" />
+		</section>
+
+		<section if="ANDROID_MANAGER_WIDGET">
+			<dependency name="android-manager-widget" path="dependencies/widget" />
+		</section>
+
+		<section if="ANDROID_MANAGER_CAMERA">
+			<dependency name="android-manager-camera" path="dependencies/camera" />
+			<config:android permission="android.permission.CAMERA" />
+		</section>
+
 		<section unless="ANDROID_MANAGER_NO_PERMISSIONS">
 			<config:android permission="android.permission.INTERNET" />
 			<config:android permission="android.permission.ACCESS_NETWORK_STATE" />

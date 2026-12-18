@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<application>
+		<service
+			android:name="androidmanager.ForegroundService"
+			android:exported="false"
+			android:stopWithTask="false"
+			android:foregroundServiceType="::if (SET_ANDROID_MANAGER_FOREGROUND_TYPES)::::SET_ANDROID_MANAGER_FOREGROUND_TYPES::::else::mediaPlayback|dataSync::end::" />
+	</application>
+</manifest>

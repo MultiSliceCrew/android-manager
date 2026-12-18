@@ -1,6 +1,15 @@
 Changelog
 =========
 
+1.28.0 (??/??/2026)
+-------------------
+
+- Added `app.ForegroundService` to keep music, downloads or other work running in the background with a persistent notification: media playback, data sync and short service types, progress, an action button, a stop button, an optional wake lock and stop reasons (user, timeout, task removed, system). Needs `ANDROID_MANAGER_FOREGROUND_SERVICE`
+- Added `hardware.CameraCapture` to open a camera inside the game: live RGBA frames as a Lime `Image` (rotated to the screen and mirrored for the front camera), photos saved as JPEG, digital zoom and the torch while the camera is open. Needs `ANDROID_MANAGER_CAMERA`
+- Added `hardware.CodeScanner` to scan QR codes and barcodes with the Google code scanner, without asking for the camera permission: formats, auto zoom, manual input, value type, URLs and Wi-Fi details. Needs `ANDROID_MANAGER_CODE_SCANNER`
+- Added `app.InstallReferrer` to read the Google Play install referrer with UTM source, medium, campaign, content and term, click and install times, cached after the first read. Needs `ANDROID_MANAGER_INSTALL_REFERRER`
+- Added `widget.HomeWidget`, a home screen widget controlled from Haxe: title, text, image, colors, progress bar, a button, click events with custom actions and pinning the widget from the game on Android 8+. Needs `ANDROID_MANAGER_WIDGET`
+
 1.27.0 (??/??/2026)
 -------------------
 

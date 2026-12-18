@@ -82,6 +82,11 @@ Great, now you can use the library!
 | `androidmanager.media.Midi` | MIDI keyboards and controllers over USB or Bluetooth: device list and events, note on and off with velocity, held notes, control change and pitch bend |
 | `androidmanager.hardware.Usb` | USB devices (vendor, product, kind and permission) with attach and detach events |
 | `androidmanager.hardware.Nfc` | Whether the device has NFC, whether it is on, and opening the NFC settings |
+| `androidmanager.app.ForegroundService` | Keep music, downloads or other work running in the background with a notification, progress, buttons and stop reasons |
+| `androidmanager.hardware.CameraCapture` | Live camera frames as a Lime `Image`, JPEG photos, zoom and torch |
+| `androidmanager.hardware.CodeScanner` | Scan QR codes and barcodes with the Google code scanner, no camera permission needed |
+| `androidmanager.app.InstallReferrer` | Google Play install referrer with UTM parameters and click and install times |
+| `androidmanager.widget.HomeWidget` | Home screen widget with title, text, image, colors, progress, a button and click events |
 | `androidmanager.os.Build`, `androidmanager.os.Environment`, `androidmanager.content.Context`, `androidmanager.battery.Battery` | Build info, directories (with `getFilesDir`, `getObbDir`, `getCacheDir` and `getExternalFilesDir` like extension-androidtools), logcat and battery |
 
 ## Java API
@@ -577,6 +582,79 @@ if (report.missingSplits) showError("This APK is incomplete, install it again fr
 ```
 
 `BackgroundState` opens the system list of battery optimizations instead of asking directly, so it needs no extra permission. `Cameras` only reads camera details and the torch strength (Android 13+), it does not open the camera. `AppIntegrity` checks are hints, not security: a determined user can hide root or an emulator.
+
+## Foreground service
+
+```xml
+<set name="ANDROID_MANAGER_FOREGROUND_SERVICE" />
+```
+
+```haxe
+ForegroundService.start({title: "MultiSlice", text: "Playing Bopeebo", serviceType: MEDIA_PLAYBACK, stopButton: "Stop"});
+ForegroundService.setProgress(40);
+ForegroundService.onStop.add((reason, uptime) -> if (reason == USER) FlxG.sound.music.pause());
+ForegroundService.stop();
+```
+
+The service is declared with the `mediaPlayback` and `dataSync` types and the matching permissions. Set `<set name="ANDROID_MANAGER_FOREGROUND_TYPES" value="mediaPlayback|shortService" />` to declare other types; then add the `FOREGROUND_SERVICE_*` permissions they need yourself. Start it while the game is in the foreground, Android 12+ refuses to start it from the background. On Android 15 `dataSync` stops after about 6 hours a day and `shortService` after about 3 minutes, which arrives as `TIMEOUT`. Google Play asks you to explain each foreground service type in the Play Console.
+
+## Camera, QR codes and barcodes
+
+```xml
+<set name="ANDROID_MANAGER_CAMERA" />
+<set name="ANDROID_MANAGER_CODE_SCANNER" />
+```
+
+```haxe
+CameraCapture.open({facing: FRONT, width: 640, height: 480}, (ok, error) -> if (!ok) Interface.showToast(error));
+
+var frame:Image = null;
+var bitmap:BitmapData = null;
+function update() {
+	if (CameraCapture.newFrame) {
+		frame = CameraCapture.readFrame(frame);
+		if (frame != null && (bitmap == null || bitmap.image != frame))
+			bitmap = BitmapData.fromImage(frame);
+	}
+}
+
+CameraCapture.zoom = 2;
+CameraCapture.takePhoto(Context.internalFilesDir + "/selfie.jpg", 92, photo -> if (photo.ok) loadAvatar(photo.path));
+CameraCapture.close();
+
+CodeScanner.scanQR(value -> if (value != null) joinRoom(value));
+CodeScanner.scan({formats: [QR, EAN_13], manualInput: true}, result -> showScanResult(result));
+```
+
+`CameraCapture` asks for the camera permission by itself and marks the camera as optional in the manifest, so the game still installs on devices without one. Frames come as RGBA already turned to match the screen, and `readFrame` refills the `Image` you pass so a `BitmapData` made from it updates by itself; small sizes like 320x240 or 640x480 are the fastest. Close the camera when leaving the screen, and use `CameraCapture.setTorch` instead of `Flashlight` while it is open. `CodeScanner` opens Google's scanner screen through Google Play services, so it needs no camera permission, but it does not work on devices without Play services. Call `CodeScanner.prepare()` early to download the scanner before the first scan.
+
+## Install referrer
+
+```xml
+<set name="ANDROID_MANAGER_INSTALL_REFERRER" />
+```
+
+```haxe
+InstallReferrer.get(details -> if (details.ok && details.campaign != null) giveReward(details.campaign));
+```
+
+The referrer only exists for installs from Google Play. The first answer is cached, so later calls are instant; pass `useCache` false to ask Google Play again.
+
+## Home screen widget
+
+```xml
+<set name="ANDROID_MANAGER_WIDGET" />
+```
+
+```haxe
+HomeWidget.listen();
+HomeWidget.onClick.add(action -> if (action == "daily") openDailyChallenge());
+HomeWidget.set({title: "Daily challenge", text: "Beat Bopeebo on Hard", background: 0xFF7B2CBF, button: "Play", buttonAction: "daily"});
+HomeWidget.setProgress(3, 7);
+if (HomeWidget.count == 0 && HomeWidget.canPin) HomeWidget.requestPin();
+```
+
+The widget keeps its content after the game closes and opens the game when tapped. `image` takes a file path and is scaled down to 192 pixels. Call `listen()` when the game starts so a tap that opened the game is not lost.
 
 ## Example
 
