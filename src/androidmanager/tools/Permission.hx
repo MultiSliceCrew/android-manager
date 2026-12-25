@@ -16,6 +16,8 @@ enum abstract Permission(String) from String to String {
 	var INTERNET = "android.permission.INTERNET";
 	var ACCESS_NETWORK_STATE = "android.permission.ACCESS_NETWORK_STATE";
 	var ACCESS_WIFI_STATE = "android.permission.ACCESS_WIFI_STATE";
+	var CHANGE_WIFI_STATE = "android.permission.CHANGE_WIFI_STATE";
+	var NEARBY_WIFI_DEVICES = "android.permission.NEARBY_WIFI_DEVICES";
 	var ACCESS_FINE_LOCATION = "android.permission.ACCESS_FINE_LOCATION";
 	var ACCESS_COARSE_LOCATION = "android.permission.ACCESS_COARSE_LOCATION";
 	var BLUETOOTH_CONNECT = "android.permission.BLUETOOTH_CONNECT";

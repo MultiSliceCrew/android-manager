@@ -2,7 +2,7 @@
 	"name": "android-manager",
 	"url": "https://github.com/MultiSliceCrew/android-manager",
 	"license": "MIT",
-	"releasenote": "Foreground service, camera capture, code scanner, install referrer and home screen widget",
+	"releasenote": "Finding other devices on the network and a hotspot to play without a router",
 	"tags": [
 		"android",
 		"files",
@@ -11,7 +11,7 @@
 		"manager"
 	],
 	"description": "A Haxe/Lime extension for android devices",
-	"version": "1.28.0",
+	"version": "1.29.0",
 	"contributors": [
 		"LumiCoder",
 		"StarNovaBR"

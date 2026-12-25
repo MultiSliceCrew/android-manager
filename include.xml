@@ -49,6 +49,10 @@
 			<config:android permission="android.permission.CAMERA" />
 		</section>
 
+		<section if="ANDROID_MANAGER_HOTSPOT">
+			<dependency name="android-manager-hotspot" path="dependencies/hotspot" />
+		</section>
+
 		<section unless="ANDROID_MANAGER_NO_PERMISSIONS">
 			<config:android permission="android.permission.INTERNET" />
 			<config:android permission="android.permission.ACCESS_NETWORK_STATE" />

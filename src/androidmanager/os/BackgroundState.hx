@@ -1,18 +1,9 @@
 package androidmanager.os;
 
+import androidmanager.os.AppRestrictions.StandbyBucket;
 #if android
 import androidmanager.jni.JNICache;
 #end
-
-enum abstract StandbyBucket(Int) from Int to Int {
-	var UNKNOWN = -1;
-	var EXEMPTED = 5;
-	var ACTIVE = 10;
-	var WORKING_SET = 20;
-	var FREQUENT = 30;
-	var RARE = 40;
-	var RESTRICTED = 45;
-}
 
 class BackgroundState {
 	private static inline final CLASS:String = "androidmanager/BackgroundState";

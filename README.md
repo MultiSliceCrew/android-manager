@@ -598,6 +598,27 @@ ForegroundService.stop();
 
 The service is declared with the `mediaPlayback` and `dataSync` types and the matching permissions. Set `<set name="ANDROID_MANAGER_FOREGROUND_TYPES" value="mediaPlayback|shortService" />` to declare other types; then add the `FOREGROUND_SERVICE_*` permissions they need yourself. Start it while the game is in the foreground, Android 12+ refuses to start it from the background. On Android 15 `dataSync` stops after about 6 hours a day and `shortService` after about 3 minutes, which arrives as `TIMEOUT`. Google Play asks you to explain each foreground service type in the Play Console.
 
+## Finding devices nearby
+
+```haxe
+Discovery.register("Room of Ana", "_mygame._tcp", 7777, ["version" => "1.0"]);
+
+Discovery.onFound.add(service -> addRoom(service.name, service.address, service.port, service.attributes.version));
+Discovery.onLost.add(service -> removeRoom(service.name));
+Discovery.start("_mygame._tcp");
+
+Discovery.stop();
+Discovery.unregister();
+```
+
+Without a router, one device can create the network. Add `<set name="ANDROID_MANAGER_HOTSPOT" />` to the project:
+
+```haxe
+PermissionUtils.requestPermission(LocalHotspot.permission, result -> LocalHotspot.start());
+LocalHotspot.onChange.add(state -> if (state == ON) showQrCode(LocalHotspot.qrText(), LocalHotspot.name, LocalHotspot.password));
+LocalHotspot.stop();
+```
+
 ## Camera, QR codes and barcodes
 
 ```xml

@@ -1,6 +1,14 @@
 Changelog
 =========
 
+1.29.0 (??/??/2026)
+-------------------
+
+- Added `net.Discovery` to announce a game or room on the Wi-Fi network and find the ones of other devices with mDNS, without typing addresses: name, addresses, port and extra texts, found, lost and changed services, and errors. It works with Bonjour and Avahi on computers, watches for changes on Android 14 and newer, and resolves one service at a time on older versions, which fail with more
+- Added `net.LocalHotspot`, a Wi-Fi network made by the device itself so others can join where there is no router, with its name, password and the text for a QR code. Android 8 and newer, needs `ANDROID_MANAGER_HOTSPOT`
+- Fixed games that use both `os.BackgroundState` and `os.AppRestrictions` failing to compile, because each one had its own `StandbyBucket`. The one of `AppRestrictions` is used by both
+- Added `CHANGE_WIFI_STATE` and `NEARBY_WIFI_DEVICES` to `Permission`
+
 1.28.0 (??/??/2026)
 -------------------
 

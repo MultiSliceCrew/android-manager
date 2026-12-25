@@ -8,6 +8,7 @@ import haxe.Timer;
 import lime.app.Event;
 
 enum abstract StandbyBucket(Int) from Int to Int {
+	var UNKNOWN = -1;
 	var EXEMPTED = 5;
 	var ACTIVE = 10;
 	var WORKING_SET = 20;
