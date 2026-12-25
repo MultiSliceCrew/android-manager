@@ -1,18 +1,9 @@
 package androidmanager.os;
 
+import androidmanager.os.Logcat.LogLevel;
 #if android
 import androidmanager.jni.JNICache;
 #end
-
-enum abstract LogLevel(String) to String {
-	var VERBOSE = "V";
-	var DEBUG = "D";
-	var INFO = "I";
-	var WARN = "W";
-	var ERROR = "E";
-	var FATAL = "F";
-	var SILENT = "S";
-}
 
 class Environment {
 	static inline final CLASS:String = "androidmanager/EnvironmentManager";

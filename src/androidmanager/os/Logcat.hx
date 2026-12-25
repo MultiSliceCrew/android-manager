@@ -12,6 +12,7 @@ enum abstract LogLevel(String) from String to String
 	var WARN = "W";
 	var ERROR = "E";
 	var FATAL = "F";
+	var SILENT = "S";
 
 	public function priority():Int
 	{
@@ -22,6 +23,7 @@ enum abstract LogLevel(String) from String to String
 			case "I": 4;
 			case "W": 5;
 			case "E": 6;
+			case "S": 8;
 			default: 7;
 		}
 	}

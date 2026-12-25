@@ -33,7 +33,7 @@ class Keyguard
 		if (started && !waiting)
 		{
 			waiting = true;
-			lime.app.Application.current?.onUpdate.add(poll);
+			androidmanager.tools.Poller.add(poll);
 		}
 		return started;
 		#else
@@ -41,16 +41,16 @@ class Keyguard
 		#end
 	}
 
-	static function poll(_:Int):Void
+	static function poll():Bool
 	{
 		#if android
 		final result:DismissResult = JNICache.call(CLASS, "pollDismissResult", "()I", [], 0);
 		if (result == PENDING)
-			return;
+			return false;
 		waiting = false;
-		lime.app.Application.current?.onUpdate.remove(poll);
 		onDismissResult.dispatch(result);
 		#end
+		return true;
 	}
 
 	static function bool(method:String):Bool
